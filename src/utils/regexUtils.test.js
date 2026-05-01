@@ -132,11 +132,13 @@ describe('regexUtils', () => {
       ]
       const segments = highlightMatches(text, matches)
       
-      expect(segments).toHaveLength(4)
+      expect(segments).toHaveLength(3)
       expect(segments[0].isMatch).toBe(true)
       expect(segments[0].text).toBe('123')
-      expect(segments[3].isMatch).toBe(true)
-      expect(segments[3].text).toBe('456')
+      expect(segments[1].isMatch).toBe(false)
+      expect(segments[1].text).toBe(' apples and ')
+      expect(segments[2].isMatch).toBe(true)
+      expect(segments[2].text).toBe('456')
     })
 
     it('should handle matches at the end', () => {

@@ -20,20 +20,23 @@ const MatchHighlighter = ({ text, matches }) => {
   }
 
   return (
-    <div className="highlight-container">
-      <pre className="highlight-text">
+    <div className="highlight-container" data-testid="highlight-container">
+      <pre className="highlight-text" data-testid="highlight-text">
         {segments.map((segment, index) => (
           segment.isMatch ? (
             <mark
               key={index}
               className="highlight-match"
+              data-testid={`highlight-match-${segment.matchIndex}`}
               data-match-index={segment.matchIndex}
               title={`匹配 ${segment.matchIndex + 1}: ${segment.text}`}
             >
               {segment.text}
             </mark>
           ) : (
-            <span key={index}>{segment.text}</span>
+            <span key={index} data-testid={`highlight-segment-${index}`}>
+              {segment.text}
+            </span>
           )
         ))}
       </pre>

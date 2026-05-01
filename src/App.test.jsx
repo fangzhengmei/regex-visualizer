@@ -28,7 +28,7 @@ describe('App', () => {
     fireEvent.change(testTextarea, { target: { value: '123 456 789' } })
     
     expect(screen.getByText(/找到/i)).toBeInTheDocument()
-    expect(screen.getByText('3')).toBeInTheDocument()
+    expect(screen.getByTestId('match-count')).toHaveTextContent('3')
   })
 
   it('should handle ignore case flag', () => {
@@ -41,11 +41,25 @@ describe('App', () => {
     fireEvent.change(regexInput, { target: { value: 'test' } })
     fireEvent.change(testTextarea, { target: { value: 'TEST test Test' } })
     
-    expect(screen.getByText('1')).toBeInTheDocument()
+    expect(screen.getByTestId('match-count')).toHaveTextContent('1')
     
     fireEvent.click(ignoreCaseCheckbox)
     
-    expect(screen.getByText('3')).toBeInTheDocument()
+    expect(screen.getByTestId('match-count')).toHaveTextContent('3')
+  })
+
+  it('should handle matches at the beginning of text', () => {
+    render(<App />)
+    
+    const regexInput = screen.getByPlaceholderText(/输入正则表达式/i)
+    const testTextarea = screen.getByPlaceholderText(/输入要测试的文本/i)
+    
+    fireEvent.change(regexInput, { target: { value: '\\d+' } })
+    fireEvent.change(testTextarea, { target: { value: '123 apples and 456' } })
+    
+    expect(screen.getByTestId('match-count')).toHaveTextContent('2')
+    expect(screen.getByTestId('highlight-match-0')).toHaveTextContent('123')
+    expect(screen.getByTestId('highlight-match-1')).toHaveTextContent('456')
   })
 
   it('should show error for invalid regex', () => {

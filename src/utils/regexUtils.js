@@ -53,7 +53,9 @@ export function highlightMatches(text, matches) {
   
   const sortedMatches = [...matches].sort((a, b) => a.index - b.index)
   
-  for (const match of sortedMatches) {
+  for (let i = 0; i < sortedMatches.length; i++) {
+    const match = sortedMatches[i]
+    
     if (match.index > currentIndex) {
       segments.push({
         text: text.slice(currentIndex, match.index),
@@ -64,7 +66,7 @@ export function highlightMatches(text, matches) {
     segments.push({
       text: text.slice(match.index, match.endIndex),
       isMatch: true,
-      matchIndex: matches.indexOf(match)
+      matchIndex: i
     })
     
     currentIndex = match.endIndex

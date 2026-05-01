@@ -65,7 +65,7 @@ function App() {
           <div className="match-results">
           <h2>匹配结果</h2>
           <div className="match-count">
-            找到 <span className="count">{matches.length}</span> 个匹配
+            找到 <span className="count" data-testid="match-count">{matches.length}</span> 个匹配
           </div>
           <MatchHighlighter 
             text={testText}
